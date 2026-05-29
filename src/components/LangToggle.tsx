@@ -6,17 +6,18 @@ export default function LangToggle() {
     <button
       onClick={() => setLang(lang === "ar" ? "en" : "ar")}
       style={{
-        background: "var(--bg-glass)",
-        border: "1px solid var(--border-purple)",
+        background: "var(--gradient-btn)",
+        border: "none",
         borderRadius: "var(--radius-full)",
-        color: "var(--text-primary)",
+        color: "#ffffff",
         fontSize: 12,
-        fontWeight: 600,
-        padding: "4px 12px",
+        fontWeight: 700,
+        padding: "5px 14px",
         cursor: "pointer",
         fontFamily: "var(--font-body)",
         transition: "var(--transition)",
         letterSpacing: 0.5,
+        boxShadow: "var(--shadow-btn)",
       }}
     >
       {lang === "ar" ? "EN" : "عربي"}

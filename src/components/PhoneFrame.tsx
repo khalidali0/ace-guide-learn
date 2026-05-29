@@ -7,9 +7,9 @@ export default function PhoneFrame({ children }: { children: ReactNode }) {
       height: "var(--phone-h)",
       borderRadius: 50,
       overflow: "hidden",
-      boxShadow: "0 0 0 10px #1a1a2e, 0 0 0 12px #0f0f1e, 0 32px 80px rgba(0,0,0,0.8), var(--shadow-glow)",
+      boxShadow: "0 0 0 10px #e9e4f8, 0 0 0 12px #d4c8f5, 0 32px 80px rgba(0,0,0,0.18), var(--shadow-glow)",
       position: "relative",
-      background: "var(--bg-space)",
+      background: "var(--bg-deep)",
       display: "flex",
       flexDirection: "column",
       flexShrink: 0,
@@ -22,10 +22,10 @@ export default function PhoneFrame({ children }: { children: ReactNode }) {
         transform: "translateX(-50%)",
         width: 120,
         height: 34,
-        background: "#0a0118",
+        background: "#e9e4f8",
         borderRadius: 20,
         zIndex: 100,
-        boxShadow: "0 0 0 2px #1a1a2e",
+        boxShadow: "0 0 0 2px #d4c8f5",
       }} />
       {/* status bar */}
       <div style={{
@@ -37,7 +37,7 @@ export default function PhoneFrame({ children }: { children: ReactNode }) {
         padding: "0 28px",
         fontSize: 11,
         fontWeight: 600,
-        color: "var(--text-secondary)",
+        color: "var(--text-primary)",
         zIndex: 10,
       }}>
         <span>9:41</span>

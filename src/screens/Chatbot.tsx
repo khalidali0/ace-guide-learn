@@ -85,9 +85,10 @@ export default function Chatbot() {
         display: "flex",
         alignItems: "center",
         gap: 12,
-        background: "rgba(10,1,24,0.7)",
+        background: "var(--bg-page)",
         backdropFilter: "blur(12px)",
         borderBottom: "1px solid var(--border-subtle)",
+        boxShadow: "0 1px 8px rgba(0,0,0,0.04)",
         flexShrink: 0,
       }}>
         <button
@@ -125,10 +126,10 @@ export default function Chatbot() {
               maxWidth: "78%",
               padding: "10px 14px",
               borderRadius: msg.from === "bot" ? "var(--radius-md) var(--radius-md) 4px var(--radius-md)" : "var(--radius-md) var(--radius-md) var(--radius-md) 4px",
-              background: msg.from === "bot" ? "var(--bg-glass)" : "var(--gradient-btn)",
+              background: msg.from === "bot" ? "#f5f3ff" : "var(--gradient-btn)",
               border: msg.from === "bot" ? "1px solid var(--border-purple)" : "none",
               fontSize: 13,
-              color: "var(--text-primary)",
+              color: msg.from === "bot" ? "var(--text-primary)" : "#ffffff",
               lineHeight: 1.6,
               fontFamily: "var(--font-body)",
             }}>
@@ -175,8 +176,9 @@ export default function Chatbot() {
         display: "flex",
         gap: 10,
         alignItems: "center",
-        background: "rgba(10,1,24,0.85)",
+        background: "var(--bg-page)",
         borderTop: "1px solid var(--border-subtle)",
+        boxShadow: "0 -2px 12px rgba(124,58,237,0.06)",
         flexShrink: 0,
         paddingBottom: "calc(14px + var(--nav-h))",
       }}>

@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import Starfield from "../components/Starfield";
 
 export default function Splash() {
   const navigate = useNavigate();
@@ -16,7 +15,7 @@ export default function Splash() {
       style={{
         width: "100%",
         height: "100%",
-        background: "linear-gradient(160deg,#0d0226 0%,#1a0840 40%,#0a0118 100%)",
+        background: "linear-gradient(160deg, #f8f7ff 0%, #ede9fe 60%, #fdf4ff 100%)",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
@@ -26,39 +25,35 @@ export default function Splash() {
         cursor: "pointer",
       }}
     >
-      <Starfield count={200} />
-
-      {/* light beam */}
+      {/* soft light beam */}
       <div style={{
         position: "absolute",
         inset: 0,
-        background: "linear-gradient(40deg,transparent 25%,rgba(168,85,247,0.18) 48%,transparent 65%)",
+        background: "linear-gradient(40deg, transparent 25%, rgba(124,58,237,0.08) 48%, transparent 65%)",
         pointerEvents: "none",
         animation: "beamMove 4s ease-in-out infinite alternate",
       }} />
 
-      {/* planet silhouettes */}
+      {/* decorative circles */}
       <div style={{
         position: "absolute",
-        bottom: -60,
-        left: -60,
-        width: 220,
-        height: 220,
+        bottom: -80,
+        left: -80,
+        width: 280,
+        height: 280,
         borderRadius: "50%",
-        background: "radial-gradient(circle at 40% 40%,#1e3a8a 0%,#0d1b4d 60%,transparent 100%)",
-        filter: "blur(2px)",
-        opacity: 0.7,
+        background: "radial-gradient(circle at 40% 40%, rgba(124,58,237,0.12) 0%, transparent 70%)",
+        pointerEvents: "none",
       }} />
       <div style={{
         position: "absolute",
-        top: 40,
-        right: -40,
-        width: 130,
-        height: 130,
+        top: -40,
+        right: -60,
+        width: 200,
+        height: 200,
         borderRadius: "50%",
-        background: "radial-gradient(circle at 40% 40%,#7c1d1d 0%,#3b0a0a 60%,transparent 100%)",
-        filter: "blur(1px)",
-        opacity: 0.5,
+        background: "radial-gradient(circle at 40% 40%, rgba(248,87,166,0.1) 0%, transparent 70%)",
+        pointerEvents: "none",
       }} />
 
       {/* logo / title */}
@@ -73,13 +68,13 @@ export default function Splash() {
           width: 90,
           height: 90,
           borderRadius: "50%",
-          border: "2px solid rgba(168,85,247,0.6)",
+          border: "2px solid rgba(124,58,237,0.3)",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
           margin: "0 auto 24px",
-          background: "radial-gradient(circle,rgba(168,85,247,0.15) 0%,transparent 70%)",
-          boxShadow: "0 0 40px rgba(168,85,247,0.3)",
+          background: "linear-gradient(135deg, #ffffff 0%, #f5f3ff 100%)",
+          boxShadow: "0 8px 32px rgba(124,58,237,0.15), 0 0 0 6px rgba(124,58,237,0.06)",
           fontSize: 36,
         }}>
           🚀
@@ -92,7 +87,10 @@ export default function Splash() {
           color: "var(--text-primary)",
           lineHeight: 1.3,
           marginBottom: 8,
-          textShadow: "0 0 30px rgba(168,85,247,0.5)",
+          background: "linear-gradient(135deg, #7c3aed 0%, #a855f7 50%, #f857a6 100%)",
+          WebkitBackgroundClip: "text",
+          WebkitTextFillColor: "transparent",
+          backgroundClip: "text",
         }}>
           الدليل السعودي للفضاء
         </h1>
@@ -112,9 +110,27 @@ export default function Splash() {
           fontSize: 18,
           color: "var(--accent-purple)",
           letterSpacing: 4,
+          marginBottom: 28,
         }}>
           SSG
         </p>
+
+        {/* CTA button */}
+        <button style={{
+          background: "var(--gradient-btn)",
+          border: "none",
+          borderRadius: "var(--radius-full)",
+          color: "#fff",
+          fontFamily: "var(--font-body)",
+          fontWeight: 600,
+          fontSize: 14,
+          padding: "12px 32px",
+          cursor: "pointer",
+          boxShadow: "var(--shadow-btn)",
+          letterSpacing: 0.5,
+        }}>
+          ابدأ الآن
+        </button>
       </div>
 
       {/* tap hint */}

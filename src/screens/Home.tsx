@@ -44,7 +44,7 @@ export default function Home() {
       height: "100%",
       display: "flex",
       flexDirection: "column",
-      background: "var(--gradient-bg)",
+      background: "var(--bg-deep)",
       position: "relative",
     }}>
       {/* header */}
@@ -53,9 +53,9 @@ export default function Home() {
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
-        background: "rgba(10,1,24,0.7)",
-        backdropFilter: "blur(12px)",
+        background: "var(--bg-page)",
         borderBottom: "1px solid var(--border-subtle)",
+        boxShadow: "0 1px 8px rgba(0,0,0,0.04)",
         flexShrink: 0,
       }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
@@ -63,7 +63,7 @@ export default function Home() {
             width: 36,
             height: 36,
             borderRadius: "50%",
-            background: "var(--bg-glass)",
+            background: "linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%)",
             border: "1.5px solid var(--border-purple)",
             display: "flex",
             alignItems: "center",
@@ -93,11 +93,10 @@ export default function Home() {
         {/* hero card */}
         <div style={{ padding: "16px 16px 0" }}>
           <div style={{
-            background: "var(--gradient-hero)",
+            background: "linear-gradient(135deg, #7c3aed 0%, #a855f7 60%, #f857a6 100%)",
             borderRadius: "var(--radius-lg)",
             padding: "20px",
-            border: "1px solid var(--border-purple)",
-            boxShadow: "var(--shadow-card), var(--shadow-glow)",
+            boxShadow: "0 8px 32px rgba(124,58,237,0.25)",
             position: "relative",
             overflow: "hidden",
           }}>
@@ -108,7 +107,7 @@ export default function Home() {
               width: 160,
               height: 160,
               borderRadius: "50%",
-              background: "radial-gradient(circle,rgba(168,85,247,0.3) 0%,transparent 70%)",
+              background: "radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%)",
               pointerEvents: "none",
             }} />
             <div style={{ position: "relative", zIndex: 1 }}>
@@ -117,19 +116,20 @@ export default function Home() {
                 fontFamily: "var(--font-display)",
                 fontSize: 20,
                 fontWeight: 900,
-                color: "var(--text-primary)",
+                color: "#ffffff",
                 marginBottom: 6,
               }}>
                 {tr("heroCard", lang)}
               </h2>
-              <p style={{ fontSize: 12, color: "var(--text-secondary)", marginBottom: 14, lineHeight: 1.6 }}>
+              <p style={{ fontSize: 12, color: "rgba(255,255,255,0.8)", marginBottom: 14, lineHeight: 1.6 }}>
                 {tr("heroDesc", lang)}
               </p>
               <button
                 onClick={() => navigate("/simulation/earth")}
                 style={{
-                  background: "var(--gradient-btn)",
-                  border: "none",
+                  background: "rgba(255,255,255,0.2)",
+                  backdropFilter: "blur(8px)",
+                  border: "1.5px solid rgba(255,255,255,0.4)",
                   borderRadius: "var(--radius-full)",
                   color: "#fff",
                   fontFamily: "var(--font-body)",
@@ -137,7 +137,6 @@ export default function Home() {
                   fontSize: 13,
                   padding: "8px 20px",
                   cursor: "pointer",
-                  boxShadow: "var(--shadow-btn)",
                 }}
               >
                 {tr("fromHere", lang)} ←
@@ -152,10 +151,11 @@ export default function Home() {
             display: "flex",
             alignItems: "center",
             gap: 10,
-            background: "var(--bg-card)",
+            background: "var(--bg-page)",
             border: "1.5px solid var(--border-subtle)",
             borderRadius: "var(--radius-full)",
             padding: "10px 18px",
+            boxShadow: "0 1px 6px rgba(0,0,0,0.04)",
           }}>
             <span style={{ color: "var(--text-muted)", fontSize: 15 }}>🔍</span>
             <input
@@ -176,12 +176,11 @@ export default function Home() {
           </div>
         </div>
 
-        {/* tabs */}
+        {/* tabs as pills */}
         <div style={{
           display: "flex",
-          gap: 0,
+          gap: 8,
           padding: "0 16px 12px",
-          borderBottom: "1px solid var(--border-subtle)",
         }}>
           {tabs.map((t) => (
             <button
@@ -189,16 +188,17 @@ export default function Home() {
               onClick={() => setTab(t.id)}
               style={{
                 flex: 1,
-                padding: "9px 4px",
-                background: "none",
-                border: "none",
-                borderBottom: `2px solid ${tab === t.id ? "var(--accent-purple)" : "transparent"}`,
-                color: tab === t.id ? "var(--accent-purple)" : "var(--text-muted)",
+                padding: "8px 4px",
+                background: tab === t.id ? "var(--gradient-btn)" : "var(--bg-page)",
+                border: `1.5px solid ${tab === t.id ? "transparent" : "var(--border-subtle)"}`,
+                borderRadius: "var(--radius-full)",
+                color: tab === t.id ? "#fff" : "var(--text-muted)",
                 fontFamily: "var(--font-body)",
                 fontWeight: tab === t.id ? 700 : 400,
                 fontSize: 12,
                 cursor: "pointer",
                 transition: "var(--transition)",
+                boxShadow: tab === t.id ? "var(--shadow-btn)" : "0 1px 4px rgba(0,0,0,0.04)",
               }}
             >
               {t.label}
@@ -207,7 +207,7 @@ export default function Home() {
         </div>
 
         {/* tab content */}
-        <div style={{ padding: "14px 16px" }}>
+        <div style={{ padding: "4px 16px 14px" }}>
           {tab === "events" && (
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
               {filteredEvents.map((ev) => (
@@ -219,15 +219,16 @@ export default function Home() {
                   display: "flex",
                   flexDirection: "column",
                   gap: 8,
+                  boxShadow: "var(--shadow-card)",
                   transition: "var(--transition)",
                 }}>
                   <span style={{
-                    background: "var(--bg-glass)",
+                    background: "linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%)",
                     border: "1px solid var(--border-purple)",
                     borderRadius: "var(--radius-full)",
                     fontSize: 10,
                     fontWeight: 600,
-                    color: "var(--accent-neon)",
+                    color: "var(--accent-purple)",
                     padding: "2px 8px",
                     width: "fit-content",
                   }}>
@@ -245,21 +246,21 @@ export default function Home() {
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{
-                    marginTop: 4,
-                    background: "var(--gradient-btn)",
-                    border: "none",
-                    borderRadius: "var(--radius-full)",
-                    color: "#fff",
-                    fontFamily: "var(--font-body)",
-                    fontSize: 11,
-                    fontWeight: 600,
-                    padding: "6px 0",
-                    cursor: "pointer",
-                    boxShadow: "var(--shadow-btn)",
-                    textDecoration: "none",
-                    display: "block",
-                    textAlign: "center",
-                  }}>
+                      marginTop: 4,
+                      background: "var(--gradient-btn)",
+                      border: "none",
+                      borderRadius: "var(--radius-full)",
+                      color: "#fff",
+                      fontFamily: "var(--font-body)",
+                      fontSize: 11,
+                      fontWeight: 600,
+                      padding: "6px 0",
+                      cursor: "pointer",
+                      boxShadow: "var(--shadow-btn)",
+                      textDecoration: "none",
+                      display: "block",
+                      textAlign: "center",
+                    }}>
                     {tr("register", lang)}
                   </a>
                 </div>
@@ -275,6 +276,7 @@ export default function Home() {
                   border: "1px solid var(--border-subtle)",
                   borderRadius: "var(--radius-md)",
                   padding: 16,
+                  boxShadow: "var(--shadow-card)",
                 }}>
                   <p style={{ fontSize: 13, fontWeight: 700, color: "var(--text-primary)", marginBottom: 6 }}>
                     {lang === "ar" ? b.titleAr : b.titleEn}
@@ -309,8 +311,21 @@ export default function Home() {
                   display: "flex",
                   gap: 14,
                   alignItems: "flex-start",
+                  boxShadow: "var(--shadow-card)",
                 }}>
-                  <span style={{ fontSize: 26, flexShrink: 0 }}>{l.icon}</span>
+                  <span style={{
+                    width: 44,
+                    height: 44,
+                    borderRadius: "var(--radius-sm)",
+                    background: "linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: 22,
+                    flexShrink: 0,
+                  }}>
+                    {l.icon}
+                  </span>
                   <div>
                     <p style={{ fontSize: 14, fontWeight: 600, color: "var(--text-primary)", marginBottom: 4 }}>
                       {lang === "ar" ? l.titleAr : l.titleEn}
