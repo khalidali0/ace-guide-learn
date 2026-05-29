@@ -1,0 +1,11 @@
+{
+  "name": "الدليل السعودي للفضاء",
+  "short_name": "SSG",
+  "description": "Saudi Space Guide - الدليل السعودي للفضاء",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0118",
+  "theme_color": "#0a0118",
+  "orientation": "portrait",
+  "icons": []
+}

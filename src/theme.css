@@ -1,0 +1,91 @@
+:root {
+  --bg-deep: #04000e;
+  --bg-space: #0a0118;
+  --bg-card: rgba(255, 255, 255, 0.05);
+  --bg-card-hover: rgba(255, 255, 255, 0.09);
+  --bg-glass: rgba(120, 60, 220, 0.12);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-purple: rgba(168, 85, 247, 0.35);
+
+  --text-primary: #f0ecff;
+  --text-secondary: #b8aed4;
+  --text-muted: #7a6e96;
+
+  --accent-purple: #a855f7;
+  --accent-violet: #7c3aed;
+  --accent-neon: #c084fc;
+  --accent-gold: #fbbf24;
+
+  --gradient-bg: linear-gradient(160deg, #0a0118 0%, #130826 40%, #1e0b35 70%, #000000 100%);
+  --gradient-card: linear-gradient(135deg, rgba(168, 85, 247, 0.15) 0%, rgba(124, 58, 237, 0.05) 100%);
+  --gradient-hero: linear-gradient(135deg, #2d1b69 0%, #1a0b3d 50%, #0d0520 100%);
+  --gradient-btn: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+  --gradient-splash-beam: linear-gradient(40deg, transparent 30%, rgba(168, 85, 247, 0.5) 50%, transparent 70%);
+
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  --shadow-glow: 0 0 24px rgba(168, 85, 247, 0.3);
+  --shadow-card: 0 4px 32px rgba(0, 0, 0, 0.5);
+  --shadow-btn: 0 4px 20px rgba(124, 58, 237, 0.45);
+
+  --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+
+  --font-body: "ThmanyahSans", "SF Arabic", "Segoe UI Arabic", sans-serif;
+  --font-display: "ThmanyahDisplay", "ThmanyahSans", serif;
+
+  --phone-w: 390px;
+  --phone-h: 844px;
+  --status-h: 48px;
+  --nav-h: 72px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--font-body);
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  direction: rtl;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--gradient-bg);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 16px 0;
+}
+
+/* ── scrollbar ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-purple); border-radius: 4px; }
+
+/* ── utility ── */
+.text-accent { color: var(--accent-purple); }
+.text-muted { color: var(--text-muted); }
+.text-secondary { color: var(--text-secondary); }
+
+/* ── screen transition ── */
+.screen-enter { animation: screenIn 0.32s ease both; }
+@keyframes screenIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
